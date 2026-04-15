@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mushroom Coffee | Meta Ads Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --earth: #1A1208;
+      --bark: #2D1F0A;
+      --moss: #3D5A2A;
+      --moss-light: #5A8C3A;
+      --gold: #C8912A;
+      --gold-light: #E8B84B;
+      --cream: #F5EDD8;
+      --cream-soft: #FAF4E8;
+      --spore: #8B6A2A;
+      --muted: #9A8A6A;
+      --accent: #D4500A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--earth);
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, width 0.2s, height 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 40px; height: 40px;
+      border: 1.5px solid rgba(200,145,42,0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s ease, width 0.3s, height 0.3s, opacity 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* Progress */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--moss-light), var(--gold), var(--accent));
+      z-index: 1000; width: 0%; transition: width 0.1s;
+    }
+
+    /* Spore particles canvas */
+    #spores { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.4; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      padding: 1.25rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+      background: rgba(26,18,8,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(200,145,42,0.15);
+      transform: translateY(-100%);
+      animation: slideNavDown 0.7s ease 2.5s forwards;
+    }
+    @keyframes slideNavDown { to { transform: translateY(0); } }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: radial-gradient(circle at 40% 35%, var(--gold-light), var(--gold) 50%, var(--spore));
+      border-radius: 50% 50% 48% 52% / 60% 55% 45% 40%;
+      position: relative;
+      box-shadow: 0 0 16px rgba(200,145,42,0.4);
+    }
+    .nav-logo-icon::after {
+      content: '🍄'; font-size: 1rem;
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; letter-spacing: 3px;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* PRELOADER */
+    .preloader {
+      position: fixed; inset: 0;
+      background: var(--earth);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9000;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    .preloader.gone { opacity: 0; visibility: hidden; }
+    .pre-shroom {
+      font-size: 4rem; margin-bottom: 1.5rem;
+      animation: mushroomBounce 1.2s ease-in-out infinite;
+    }
+    @keyframes mushroomBounce {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.1); }
+    }
+    .pre-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 6px;
+      color: var(--gold); opacity: 0.8;
+    }
+    .pre-bar {
+      width: 200px; height: 2px; background: rgba(200,145,42,0.2);
+      border-radius: 2px; margin-top: 2rem; overflow: hidden;
+    }
+    .pre-bar::after {
+      content: ''; display: block; width: 40%; height: 100%;
+      background: linear-gradient(90deg, var(--moss-light), var(--gold));
+      animation: preLoad 1.5s ease-in-out infinite;
+    }
+    @keyframes preLoad {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(61,90,42,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(200,145,42,0.1) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 100%, rgba(45,31,10,0.8) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image:
+        linear-gradient(var(--gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(200,145,42,0.3);
+      border-radius: 40px;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp 0.8s ease 2.7s forwards;
+      background: rgba(200,145,42,0.06);
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px; background: var(--gold);
+      border-radius: 50%; animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 11vw, 9rem);
+      line-height: 0.9; letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.9s ease 2.9s forwards;
+    }
+    .hero-title .line1 { display: block; color: var(--cream); }
+    .hero-title .line2 { display: block; color: var(--gold); -webkit-text-stroke: 0px; }
+    .hero-title .line3 {
+      display: block;
+      -webkit-text-stroke: 1.5px var(--moss-light);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 580px; margin: 0 auto 3rem;
+      line-height: 1.7; opacity: 0; animation: fadeUp 0.8s ease 3.1s forwards;
+    }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s ease 3.3s forwards;
+    }
+    .stat-item { text-align: center; }
+    .stat-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--gold); line-height: 1;
+      text-shadow: 0 0 30px rgba(200,145,42,0.4);
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 0.4rem; }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--gold); font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 0.8s ease 3.5s forwards;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.3; transform: scaleY(0.5); } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTIONS */
+    section { padding: 7rem 2rem; position: relative; }
+    .container { max-width: 1150px; margin: 0 auto; }
+
+    .s-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--moss-light);
+      margin-bottom: 1rem; display: block;
+    }
+    .s-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .s-title em { font-style: italic; color: var(--gold); }
+    .s-body { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 600px; }
+
+    /* PHASE ZERO — Foundation */
+    #foundation { background: var(--bark); }
+
+    .foundation-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .foundation-card {
+      background: rgba(26,18,8,0.6);
+      border: 1px solid rgba(200,145,42,0.12);
+      border-radius: 16px; padding: 2rem;
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+    .foundation-card.visible { opacity: 1; transform: translateY(0); }
+    .foundation-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--moss), var(--gold));
+    }
+    .foundation-card:hover {
+      border-color: rgba(200,145,42,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .fc-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .fc-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--cream); }
+    .fc-body { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* CREATIVE — formats */
+    #creative { background: var(--earth); }
+
+    .formats-tabs {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; margin-top: 3rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.5rem;
+      background: rgba(200,145,42,0.08);
+      border: 1px solid rgba(200,145,42,0.2);
+      border-radius: 40px; color: var(--muted);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gold); color: var(--earth);
+      border-color: var(--gold);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .format-content {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    .format-mockup {
+      aspect-ratio: 9/16;
+      background: linear-gradient(145deg, #111, #1d1208);
+      border-radius: 24px; border: 2px solid rgba(200,145,42,0.2);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      max-height: 380px;
+    }
+    .format-mockup .mock-inner {
+      width: 90%; height: 90%;
+      border-radius: 16px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: 1.5rem;
+    }
+    .mock-avatar {
+      width: 56px; height: 56px; background: var(--moss);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; border: 2px solid var(--gold);
+    }
+    .mock-hook {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic; font-size: 1.05rem;
+      color: var(--cream); text-align: center; line-height: 1.4;
+    }
+    .mock-cta {
+      background: var(--gold); color: var(--earth);
+      padding: 0.6rem 1.5rem; border-radius: 30px;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .format-info { }
+    .format-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem; margin-bottom: 1rem;
+    }
+    .format-desc { color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .format-hooks { display: flex; flex-direction: column; gap: 0.6rem; }
+    .hook-pill {
+      padding: 0.65rem 1rem;
+      background: rgba(61,90,42,0.15);
+      border: 1px solid rgba(61,90,42,0.3);
+      border-radius: 8px; font-size: 0.85rem;
+      color: var(--cream); font-style: italic;
+      transition: all 0.3s; cursor: default;
+    }
+    .hook-pill:hover {
+      background: rgba(61,90,42,0.3);
+      border-color: var(--moss-light);
+      transform: translateX(8px);
+    }
+
+    /* AUDIENCE */
+    #audience { background: var(--bark); }
+
+    .persona-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .persona-card {
+      background: var(--earth);
+      border: 1px solid rgba(200,145,42,0.1);
+      border-radius: 20px; padding: 2rem;
+      opacity: 0; transform: scale(0.96);
+      transition: all 0.6s ease;
+      position: relative; overflow: hidden;
+    }
+    .persona-card.visible { opacity: 1; transform: scale(1); }
+    .persona-card:hover {
+      border-color: rgba(200,145,42,0.35);
+      box-shadow: 0 0 40px rgba(200,145,42,0.08);
+    }
+    .persona-tag {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .tag-wellness { background: rgba(61,90,42,0.25); color: var(--moss-light); }
+    .tag-pro { background: rgba(200,145,42,0.15); color: var(--gold); }
+    .tag-bio { background: rgba(212,80,10,0.15); color: #E07050; }
+    .tag-ritual { background: rgba(139,106,42,0.2); color: var(--spore); }
+
+    .persona-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .persona-tagline { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; font-style: italic; }
+    .persona-traits { list-style: none; }
+    .persona-traits li {
+      font-size: 0.85rem; color: var(--cream);
+      padding: 0.4rem 0; border-bottom: 1px solid rgba(200,145,42,0.07);
+      padding-left: 1.2rem; position: relative;
+    }
+    .persona-traits li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+
+    /* CAMPAIGN STRUCTURE */
+    #structure { background: var(--earth); }
+
+    .campaign-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .campaign-col {
+      border-radius: 20px; padding: 2rem;
+      opacity: 0; transform: translateY(40px);
+      transition: all 0.7s ease;
+      position: relative; overflow: hidden;
+    }
+    .campaign-col.visible { opacity: 1; transform: translateY(0); }
+    .cc-1 { background: linear-gradient(145deg, rgba(61,90,42,0.25), rgba(61,90,42,0.08)); border: 1px solid rgba(61,90,42,0.3); }
+    .cc-2 { background: linear-gradient(145deg, rgba(200,145,42,0.15), rgba(200,145,42,0.05)); border: 1px solid rgba(200,145,42,0.25); }
+    .cc-3 { background: linear-gradient(145deg, rgba(212,80,10,0.15), rgba(212,80,10,0.05)); border: 1px solid rgba(212,80,10,0.25); }
+    .cc-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; color: rgba(255,255,255,0.05);
+      position: absolute; top: 0.5rem; right: 1rem; line-height: 1;
+    }
+    .cc-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .cc-1 .cc-label { color: var(--moss-light); }
+    .cc-2 .cc-label { color: var(--gold); }
+    .cc-3 .cc-label { color: #E07050; }
+    .cc-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+    .cc-list { list-style: none; }
+    .cc-list li { font-size: 0.85rem; color: var(--muted); padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .cc-list li:last-child { border-bottom: none; }
+    .cc-budget {
+      margin-top: 1.5rem; padding: 0.75rem 1rem;
+      background: rgba(0,0,0,0.3); border-radius: 10px;
+      font-size: 0.85rem; color: var(--cream);
+    }
+    .cc-budget strong { color: var(--gold); }
+
+    /* HOOKS TABLE */
+    #hooks { background: var(--bark); }
+
+    .hooks-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+    .hook-row {
+      display: grid; grid-template-columns: 180px 1fr auto;
+      align-items: center; gap: 2rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(200,145,42,0.08);
+      opacity: 0; transform: translateX(-20px);
+      transition: all 0.5s ease;
+    }
+    .hook-row.visible { opacity: 1; transform: translateX(0); }
+    .hook-row:hover {
+      background: rgba(200,145,42,0.04);
+      padding-left: 2rem;
+    }
+    .hook-pain {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--moss-light);
+    }
+    .hook-copy { font-style: italic; color: var(--cream); font-size: 0.95rem; }
+    .hook-badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 0.35rem 0.8rem;
+      border-radius: 20px; white-space: nowrap;
+    }
+    .badge-hot { background: rgba(212,80,10,0.2); color: #E07050; }
+    .badge-edu { background: rgba(61,90,42,0.25); color: var(--moss-light); }
+    .badge-emo { background: rgba(200,145,42,0.15); color: var(--gold); }
+
+    /* FUNNEL */
+    #funnel { background: var(--earth); }
+
+    .funnel-visual {
+      max-width: 700px; margin: 4rem auto 0;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .funnel-step {
+      display: flex; align-items: center; gap: 2rem;
+      opacity: 0; transition: all 0.6s ease;
+    }
+    .funnel-step.visible { opacity: 1; }
+    .funnel-bar-wrap { flex: 1; }
+    .funnel-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+    .funnel-bar {
+      height: 52px; border-radius: 8px;
+      display: flex; align-items: center; padding: 0 1.25rem;
+      font-weight: 600; font-size: 0.9rem;
+      position: relative; overflow: hidden;
+      transition: width 1.5s ease;
+    }
+    .funnel-bar::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.08), transparent);
+    }
+    .f1 { background: rgba(61,90,42,0.5); border: 1px solid rgba(61,90,42,0.5); width: 100%; }
+    .f2 { background: rgba(90,140,58,0.4); border: 1px solid rgba(90,140,58,0.4); width: 85%; }
+    .f3 { background: rgba(200,145,42,0.35); border: 1px solid rgba(200,145,42,0.35); width: 60%; }
+    .f4 { background: rgba(212,80,10,0.35); border: 1px solid rgba(212,80,10,0.35); width: 40%; }
+    .f5 { background: rgba(200,145,42,0.5); border: 1px solid var(--gold); width: 25%; }
+    .funnel-arrow {
+      font-size: 1.5rem; color: rgba(200,145,42,0.3); padding: 0.25rem 0;
+      text-align: center; line-height: 1;
+    }
+    .funnel-meta { width: 120px; text-align: right; font-size: 0.8rem; color: var(--muted); }
+
+    /* METRICS */
+    #metrics { background: var(--bark); }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .metric-card {
+      background: var(--earth); border: 1px solid rgba(200,145,42,0.1);
+      border-radius: 16px; padding: 1.75rem; text-align: center;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    .metric-card.visible { opacity: 1; transform: translateY(0); }
+    .metric-card:hover { border-color: rgba(200,145,42,0.3); }
+    .metric-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem; color: var(--gold); line-height: 1;
+      text-shadow: 0 0 20px rgba(200,145,42,0.3);
+    }
+    .metric-name { font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; }
+    .metric-note { font-size: 0.78rem; color: rgba(154,138,106,0.7); margin-top: 0.35rem; }
+
+    /* COMMUNITY */
+    #community { background: var(--earth); }
+
+    .community-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; margin-top: 3.5rem;
+    }
+    .community-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+    .comm-stat {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(45,31,10,0.5); border-radius: 14px;
+      border: 1px solid rgba(200,145,42,0.1);
+      opacity: 0; transform: translateX(-20px);
+      transition: all 0.6s ease;
+    }
+    .comm-stat.visible { opacity: 1; transform: translateX(0); }
+    .comm-stat-icon { font-size: 2rem; }
+    .comm-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+    .comm-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+    .community-copy .s-title { margin-bottom: 1.25rem; }
+    .community-copy p { color: var(--muted); line-height: 1.75; margin-bottom: 1rem; font-size: 0.95rem; }
+    .comm-steps { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .comm-step {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      background: rgba(45,31,10,0.4); border-radius: 10px;
+    }
+    .cs-num {
+      width: 24px; height: 24px; min-width: 24px;
+      background: var(--gold); color: var(--earth);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .cs-text { font-size: 0.88rem; color: var(--cream); line-height: 1.5; }
+
+    /* BUDGET */
+    #budget { background: var(--bark); }
+
+    .budget-timeline { display: flex; gap: 0; margin-top: 3.5rem; position: relative; }
+    .budget-timeline::before {
+      content: ''; position: absolute;
+      top: 28px; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--moss), var(--gold), var(--accent));
+    }
+    .budget-phase {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 1rem;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .budget-phase.visible { opacity: 1; transform: translateY(0); }
+    .bp-dot {
+      width: 56px; height: 56px;
+      border-radius: 50%; border: 3px solid;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 1.25rem;
+      background: var(--earth);
+      position: relative; z-index: 2;
+    }
+    .bp-dot-1 { border-color: var(--moss-light); }
+    .bp-dot-2 { border-color: var(--gold); }
+    .bp-dot-3 { border-color: var(--accent); }
+    .bp-month { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .bp-budget { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); }
+    .bp-focus { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.4; }
+
+    /* CTA */
+    .cta-section {
+      padding: 8rem 2rem; text-align: center;
+      background: radial-gradient(ellipse at center, rgba(61,90,42,0.2) 0%, var(--earth) 70%);
+      position: relative; overflow: hidden;
+    }
+    .cta-bg-shroom {
+      position: absolute; font-size: 18rem; opacity: 0.025;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.95; margin-bottom: 1.5rem;
+    }
+    .cta-title span { color: var(--gold); }
+    .cta-sub { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto 3rem; line-height: 1.7; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 1.1rem 2.5rem;
+      background: linear-gradient(135deg, var(--moss-light), var(--moss));
+      color: var(--cream); border: none; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.35s; letter-spacing: 0.5px;
+      box-shadow: 0 8px 30px rgba(61,90,42,0.4);
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 50px rgba(61,90,42,0.5);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 2rem; background: #100B04;
+      text-align: center; border-top: 1px solid rgba(200,145,42,0.08);
+    }
+    footer p { font-size: 0.82rem; color: rgba(154,138,106,0.5); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .foundation-grid { grid-template-columns: 1fr; }
+      .format-content { grid-template-columns: 1fr; }
+      .format-mockup { display: none; }
+      .persona-grid { grid-template-columns: 1fr; }
+      .campaign-cols { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .community-inner { grid-template-columns: 1fr; }
+      .budget-timeline { flex-direction: column; align-items: center; gap: 2rem; }
+      .budget-timeline::before { display: none; }
+      .hook-row { grid-template-columns: 1fr; gap: 0.5rem; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Spore particles -->
+  <canvas id="spores"></canvas>
+
+  <!-- Progress bar -->
+  <div class="progress" id="progress"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="pre-shroom">🍄</div>
+    <div class="pre-text">Loading Strategy...</div>
+    <div class="pre-bar"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <div class="nav-logo-text">MUSHROOM COFFEE</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#foundation">Foundation</a></li>
+      <li><a href="#creative">Creative</a></li>
+      <li><a href="#audience">Audience</a></li>
+      <li><a href="#structure">Campaigns</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-dot"></div>
+        Meta Ads Strategy · 2026
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">GROW YOUR</span>
+        <span class="line2">MUSHROOM</span>
+        <span class="line3">COFFEE BRAND</span>
+      </h1>
+      <p class="hero-sub">A battle-tested Meta Ads playbook drawn from the brands winning in this space — Ryze, Four Sigmatic, MUD\WTR — built to drive conversions, build community, and scale profitably.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-val">$2.7B</div>
+          <div class="stat-label">Market Size</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">5</div>
+          <div class="stat-label">Strategy Phases</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">3x+</div>
+          <div class="stat-label">Target ROAS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">$1.1M</div>
+          <div class="stat-label">Ryze Daily Rev</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PHASE 0: FOUNDATION -->
+  <section id="foundation">
+    <div class="container">
+      <div class="section-header">
+        <span class="s-label">Phase 0 · Before Any Ads Go Live</span>
+        <h2 class="s-title">Build the <em>Foundation</em></h2>
+        <p class="s-body">Non-negotiable setup. Every dollar you spend on ads is wasted without this infrastructure. Don't skip it.</p>
+      </div>
+      <div class="foundation-grid">
+        <div class="foundation-card">
+          <div class="fc-icon">📡</div>
+          <div class="fc-title">Meta Pixel + Conversions API</div>
+          <div class="fc-body">Run both simultaneously. CAPI sends conversion data server-side, bypassing ad blockers and browser restrictions. Clean data is the fuel that makes Meta's Andromeda algorithm and Advantage+ work. Without CAPI, you're flying blind.</div>
+        </div>
+        <div class="foundation-card">
+          <div class="fc-icon">🎯</div>
+          <div class="fc-title">Optimize for Purchases from Day 1</div>
+          <div class="fc-body">Don't start with traffic or engagement objectives. Optimize for purchases immediately — it aligns the algorithm with revenue-generating actions. Traffic campaigns don't pay the bills.</div>
+        </div>
+        <div class="foundation-card">
+          <div class="fc-icon">👥</div>
+          <div class="fc-title">Custom Audiences Built</div>
+          <div class="fc-body">Set up: website visitors (30/60/90 days), add-to-cart abandoners, past purchasers, video viewers (25%, 50%, 75%). These warm audiences become your highest-converting retargeting pools.</div>
+        </div>
+        <div class="foundation-card">
+          <div class="fc-icon">🔁</div>
+          <div class="fc-title">Subscription Architecture</div>
+          <div class="fc-body">Make subscribe-and-save your default product page selection. Ryze built a $1.1M/day business on subscription revenue — one-time purchasers alone won't fund sustainable ad spend. Your subscription converts cold traffic into predictable LTV.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATIVE -->
+  <section id="creative">
+    <div class="container">
+      <span class="s-label">Phase 1 · The Most Important Section</span>
+      <h2 class="s-title">Creative <em>Strategy</em></h2>
+      <p class="s-body">Your creative IS your targeting. Meta's Andromeda algorithm uses your ad creative to decide who sees it — not your audience settings. Get this right and everything else follows.</p>
+
+      <div class="formats-tabs">
+        <button class="tab-btn active" onclick="switchTab('ugc')">UGC Problem-Solution</button>
+        <button class="tab-btn" onclick="switchTab('edu')">Educational Listicle</button>
+        <button class="tab-btn" onclick="switchTab('founder')">Founder Story</button>
+        <button class="tab-btn" onclick="switchTab('static')">Static Images</button>
+      </div>
+
+      <div id="tab-ugc" class="tab-panel active">
+        <div class="format-content">
+          <div class="format-mockup">
+            <div class="mock-inner">
+              <div class="mock-avatar">👩</div>
+              <div class="mock-hook">"I swapped my morning coffee for 30 days. Here's what actually happened."</div>
+              <div class="mock-cta">Shop Now — Free Shipping</div>
+            </div>
+          </div>
+          <div class="format-info">
+            <h3 class="format-title">UGC Problem-Solution Videos</h3>
+            <p class="format-desc">The #1 driver for mushroom coffee brands. Real people, real kitchens, low-fi feel. Ryze's top-performing ads are customers at home making their morning cup — not polished studio content. Start with the pain, expand it visually so viewers self-identify, then present the solution.</p>
+            <div class="format-hooks">
+              <div class="hook-pill">"I stopped drinking coffee for 30 days. Here's what happened."</div>
+              <div class="hook-pill">"3 reasons why regular coffee is making you anxious"</div>
+              <div class="hook-pill">"Why I swapped my morning coffee (and never looked back)"</div>
+              <div class="hook-pill">"If your tongue is white in the morning, watch this"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-edu" class="tab-panel">
+        <div class="format-content">
+          <div class="format-mockup">
+            <div class="mock-inner">
+              <div class="mock-avatar">🧠</div>
+              <div class="mock-hook">"3 reasons Lion's Mane gives you focus WITHOUT the caffeine crash"</div>
+              <div class="mock-cta">Learn More</div>
+            </div>
+          </div>
+          <div class="format-info">
+            <h3 class="format-title">Educational Listicle Videos</h3>
+            <p class="format-desc">Among the highest-performing formats in the mushroom coffee category. Make many variations of the same concept — Ryze made dozens of versions of "Here's why mushrooms are a superfood you need" and it was their best-performing creative. Education builds trust; trust drives conversion.</p>
+            <div class="format-hooks">
+              <div class="hook-pill">"3 mushrooms that give you energy without the crash"</div>
+              <div class="hook-pill">"Lion's Mane vs. caffeine — what the science says"</div>
+              <div class="hook-pill">"Why 48mg of caffeine beats 200mg every time"</div>
+              <div class="hook-pill">"Here's why mushrooms are the superfood you need"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-founder" class="tab-panel">
+        <div class="format-content">
+          <div class="format-mockup">
+            <div class="mock-inner">
+              <div class="mock-avatar">👤</div>
+              <div class="mock-hook">"I never really planned on this being a company..."</div>
+              <div class="mock-cta">Our Story</div>
+            </div>
+          </div>
+          <div class="format-info">
+            <h3 class="format-title">Founder / Origin Story Videos</h3>
+            <p class="format-desc">Authenticity wins cold audiences who've never heard of you. The hook "I never really planned on this being a company" leads to storytelling that builds deep connection. When a founder speaks to multiple problems they personally experienced — jitters, crashes, gut issues — relatability skyrockets. End with a soft, harmless CTA: "You wanna give it a try?"</p>
+            <div class="format-hooks">
+              <div class="hook-pill">"I was drinking 5 cups a day and hating my life."</div>
+              <div class="hook-pill">"I never planned on starting a company. I just needed better coffee."</div>
+              <div class="hook-pill">"After years of anxiety and crashes, I found something that actually worked."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-static" class="tab-panel">
+        <div class="format-content">
+          <div class="format-mockup">
+            <div class="mock-inner" style="background: rgba(200,145,42,0.05); border-radius: 12px; border: 1px solid rgba(200,145,42,0.2); justify-content: center; gap: 1rem;">
+              <div style="font-size: 2rem;">☕</div>
+              <div style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; text-align: center; color: var(--cream);">Half the caffeine.<br><em style="color:var(--gold)">Twice the focus.</em></div>
+              <div style="font-size: 0.75rem; color: var(--muted); text-align: center;">268,998 five-star reviews</div>
+            </div>
+          </div>
+          <div class="format-info">
+            <h3 class="format-title">Static Images</h3>
+            <p class="format-desc">Don't neglect these. Static images drive 60-70% of conversions on Meta — don't abandon them for video only. Use bold text overlays, before/after comparisons, clean product shots with benefit callouts. Test dark vs. light backgrounds, lifestyle vs. product-only. Specificity in social proof builds credibility — "268,998 reviews" beats "thousands of reviews" every time.</p>
+            <div class="format-hooks">
+              <div class="hook-pill">"Half the caffeine. Twice the focus."</div>
+              <div class="hook-pill">"Your coffee, upgraded." + exact review count</div>
+              <div class="hook-pill">Before/after morning routine comparison</div>
+              <div class="hook-pill">Ingredient callout close-up with benefit copy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section id="audience">
+    <div class="container">
+      <span class="s-label">Phase 2 · Who You're Reaching</span>
+      <h2 class="s-title">Target <em>Personas</em></h2>
+      <p class="s-body">Don't target demographics. Target psychographics. Ryze doesn't target "women 25-34" — they target "people who struggle with work-life balance." Each persona needs different creative angles.</p>
+      <div class="persona-grid">
+        <div class="persona-card">
+          <div class="persona-tag tag-wellness">Priority 1</div>
+          <div class="persona-name">The Wellness Seeker</div>
+          <div class="persona-tagline">"I already track my sleep, supplements, and macros. I just want better mornings."</div>
+          <ul class="persona-traits">
+            <li>Already buying supplements and adaptogens</li>
+            <li>Reads wellness content daily</li>
+            <li>Highest intent — fastest to convert</li>
+            <li>Hook angle: benefits + ingredients</li>
+            <li>Interests: Four Sigmatic, Organifi, Dr. Rhonda Patrick</li>
+          </ul>
+        </div>
+        <div class="persona-card">
+          <div class="persona-tag tag-pro">Priority 2</div>
+          <div class="persona-name">The Burnt-Out Professional</div>
+          <div class="persona-tagline">"I need to be sharp at 9am and still functional at 5pm. Coffee isn't cutting it."</div>
+          <ul class="persona-traits">
+            <li>Anxiety from caffeine is a daily problem</li>
+            <li>Afternoon crashes disrupting productivity</li>
+            <li>Hook angle: calm energy, focus, no jitters</li>
+            <li>Speaks to "balance" and "sustainable energy"</li>
+            <li>Interests: productivity, work-life balance, biohacking</li>
+          </ul>
+        </div>
+        <div class="persona-card">
+          <div class="persona-tag tag-bio">Priority 3</div>
+          <div class="persona-name">The Biohacker</div>
+          <div class="persona-tagline">"I follow Andrew Huberman, track my HRV, and I've already tried everything."</div>
+          <ul class="persona-traits">
+            <li>Wants the science — give them Lion's Mane data</li>
+            <li>Reads peer-reviewed research for fun</li>
+            <li>Hook angle: nootropics, cognitive enhancement</li>
+            <li>Health Optimizer persona — longest LTV</li>
+            <li>Interests: Huberman Lab, Peter Attia, nootropics</li>
+          </ul>
+        </div>
+        <div class="persona-card">
+          <div class="persona-tag tag-ritual">Priority 4</div>
+          <div class="persona-name">The Coffee Ritual Person</div>
+          <div class="persona-tagline">"Don't take away my morning coffee. Just make it better."</div>
+          <ul class="persona-traits">
+            <li>Sacred morning routine — don't disrupt it</li>
+            <li>Position as an upgrade, not a replacement</li>
+            <li>Hook angle: "same ritual, better you"</li>
+            <li>Four Sigmatic's core insight: sell the upgrade</li>
+            <li>Interests: specialty coffee, morning routines, wellness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPAIGN STRUCTURE -->
+  <section id="structure">
+    <div class="container">
+      <span class="s-label">Phase 3 · How to Set Up Your Campaigns</span>
+      <h2 class="s-title">Campaign <em>Structure</em></h2>
+      <p class="s-body">Three distinct campaigns. Never mix prospecting and retargeting. Separate your testing from your scaling. Let the algorithm work.</p>
+      <div class="campaign-cols">
+        <div class="campaign-col cc-1">
+          <div class="cc-num">01</div>
+          <div class="cc-label">Prospecting</div>
+          <div class="cc-title">Advantage+ Shopping</div>
+          <ul class="cc-list">
+            <li>Objective: Sales / Conversions</li>
+            <li>Broad targeting — let the algorithm work</li>
+            <li>5–8 proven creative variations</li>
+            <li>Run 3–7 days before touching anything</li>
+            <li>Let it hit 50 conversions before optimizing</li>
+            <li>All Placements enabled</li>
+          </ul>
+          <div class="cc-budget">Budget: <strong>50–60%</strong> of total spend</div>
+        </div>
+        <div class="campaign-col cc-2">
+          <div class="cc-num">02</div>
+          <div class="cc-label">Testing</div>
+          <div class="cc-title">ABO Creative Testing</div>
+          <ul class="cc-list">
+            <li>Objective: Sales</li>
+            <li>$20–30/day per ad set (fixed)</li>
+            <li>One ad per ad set — clean attribution</li>
+            <li>Kill underperformers after $50–100 spend</li>
+            <li>Winners graduate to Advantage+ campaign</li>
+            <li>Always have 10–15 active tests</li>
+          </ul>
+          <div class="cc-budget">Budget: <strong>25–30%</strong> of total spend</div>
+        </div>
+        <div class="campaign-col cc-3">
+          <div class="cc-num">03</div>
+          <div class="cc-label">Retargeting</div>
+          <div class="cc-title">Warm Audience Conversion</div>
+          <ul class="cc-list">
+            <li>Website visitors (30 days)</li>
+            <li>Add-to-cart abandoners</li>
+            <li>Past purchasers (upsell / cross-sell)</li>
+            <li>Higher urgency — social proof stacking</li>
+            <li>Push subscription offer hard</li>
+            <li>Separate from prospecting (no exclusions needed)</li>
+          </ul>
+          <div class="cc-budget">Budget: <strong>15–20%</strong> of total spend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOOKS TABLE -->
+  <section id="hooks">
+    <div class="container">
+      <span class="s-label">Creative Arsenal</span>
+      <h2 class="s-title">Pain Point <em>Hooks</em></h2>
+      <p class="s-body">Battle-tested hook frameworks for the mushroom coffee category. Lead with their pain, not your ingredients. Test all of them.</p>
+      <div class="hooks-list">
+        <div class="hook-row">
+          <div class="hook-pain">Coffee Anxiety</div>
+          <div class="hook-copy">"3 reasons your morning coffee is making you anxious — and what I switched to"</div>
+          <div class="hook-badge badge-hot">🔥 Hot</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Afternoon Crash</div>
+          <div class="hook-copy">"I used to crash every day at 2pm. Then I found this."</div>
+          <div class="hook-badge badge-emo">💛 Emotional</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Jitters</div>
+          <div class="hook-copy">"Half the caffeine. Twice the focus. I'm not going back."</div>
+          <div class="hook-badge badge-hot">🔥 Hot</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Gut / Bloating</div>
+          <div class="hook-copy">"My gut was destroyed by coffee every morning. Here's what I switched to."</div>
+          <div class="hook-badge badge-hot">🔥 Hot</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Sleep Issues</div>
+          <div class="hook-copy">"Turns out my sleep problem was actually my morning coffee all along"</div>
+          <div class="hook-badge badge-edu">📚 Edu</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Productivity</div>
+          <div class="hook-copy">"I got a promotion this year. I credit my new morning routine."</div>
+          <div class="hook-badge badge-emo">💛 Emotional</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Skepticism</div>
+          <div class="hook-copy">"I thought mushroom coffee was a complete gimmick. I was very wrong."</div>
+          <div class="hook-badge badge-hot">🔥 Hot</div>
+        </div>
+        <div class="hook-row">
+          <div class="hook-pain">Science Curious</div>
+          <div class="hook-copy">"Here's why mushrooms are the superfood your brain actually needs"</div>
+          <div class="hook-badge badge-edu">📚 Edu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNNEL -->
+  <section id="funnel">
+    <div class="container">
+      <span class="s-label">Phase 4 · Offer & Funnel Architecture</span>
+      <h2 class="s-title">The Conversion <em>Funnel</em></h2>
+      <p class="s-body">What Ryze proved: the offer architecture matters as much as the ad itself. Bundle free gifts, lead with transparency, and let social proof do the heavy lifting.</p>
+      <div class="funnel-visual">
+        <div class="funnel-step">
+          <div class="funnel-bar-wrap">
+            <div class="funnel-label">Cold Traffic</div>
+            <div class="funnel-bar f1">🍄 Meta Ad — Problem Hook</div>
+          </div>
+          <div class="funnel-meta">All cold audiences</div>
+        </div>
+        <div class="funnel-step"><div class="funnel-arrow">▼</div></div>
+        <div class="funnel-step">
+          <div class="funnel-bar-wrap">
+            <div class="funnel-label">Landing Page</div>
+            <div class="funnel-bar f2">✅ Social proof + Bundle offer above fold</div>
+          </div>
+          <div class="funnel-meta">~85% who click</div>
+        </div>
+        <div class="funnel-step"><div class="funnel-arrow">▼</div></div>
+        <div class="funnel-step">
+          <div class="funnel-bar-wrap">
+            <div class="funnel-label">Product Page</div>
+            <div class="funnel-bar f3">📦 Starter kit + Free gift + Subscribe default</div>
+          </div>
+          <div class="funnel-meta">~60% who land</div>
+        </div>
+        <div class="funnel-step"><div class="funnel-arrow">▼</div></div>
+        <div class="funnel-step">
+          <div class="funnel-bar-wrap">
+            <div class="funnel-label">Checkout</div>
+            <div class="funnel-bar f4">🔒 Transparent subscription terms + Risk reversal</div>
+          </div>
+          <div class="funnel-meta">~40% add to cart</div>
+        </div>
+        <div class="funnel-step"><div class="funnel-arrow">▼</div></div>
+        <div class="funnel-step">
+          <div class="funnel-bar-wrap">
+            <div class="funnel-label">Subscriber</div>
+            <div class="funnel-bar f5">⭐ Recurring revenue + Community invite</div>
+          </div>
+          <div class="funnel-meta">Your best customer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section id="metrics">
+    <div class="container">
+      <span class="s-label">Performance Benchmarks</span>
+      <h2 class="s-title">Key <em>Metrics</em> to Watch</h2>
+      <p class="s-body">Know your numbers before you scale. If you're hitting these benchmarks, you're in the green. If not, something in the creative or funnel needs fixing first.</p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">3x+</div>
+          <div class="metric-name">Target ROAS</div>
+          <div class="metric-note">2x minimum to break even. Scale above 3x.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">30%+</div>
+          <div class="metric-name">Hook Rate</div>
+          <div class="metric-note">% watching past 3 seconds. Below 30%? New hook.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">25%+</div>
+          <div class="metric-name">Hold Rate</div>
+          <div class="metric-note">% watching to 25% of video. Measures creative quality.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">20%+</div>
+          <div class="metric-name">Sub CVR</div>
+          <div class="metric-note">Subscription conversion rate — your north star metric.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">$3–6</div>
+          <div class="metric-name">CPM Target</div>
+          <div class="metric-note">Rising CPM = stale creative. Refresh immediately.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1%+</div>
+          <div class="metric-name">CTR Benchmark</div>
+          <div class="metric-note">Feed ads. Below 1% means the hook isn't landing.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">50</div>
+          <div class="metric-name">Conversions</div>
+          <div class="metric-note">Minimum before touching campaign settings.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">3.5x</div>
+          <div class="metric-name">LTV:CAC</div>
+          <div class="metric-note">Lifetime value to customer acquisition cost ratio.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <div class="container">
+      <span class="s-label">Phase 5 · The Long Game</span>
+      <h2 class="s-title" style="max-width:none">Community: Your <em>Scaling Moat</em></h2>
+      <div class="community-inner">
+        <div class="community-stats">
+          <div class="comm-stat">
+            <div class="comm-stat-icon">🍄</div>
+            <div>
+              <div class="comm-stat-val">365K+</div>
+              <div class="comm-stat-label">Ryze "How I RYZE" Facebook Group Members</div>
+            </div>
+          </div>
+          <div class="comm-stat">
+            <div class="comm-stat-icon">📅</div>
+            <div>
+              <div class="comm-stat-val">2021</div>
+              <div class="comm-stat-label">Ryze's community ad has run continuously since March 2021</div>
+            </div>
+          </div>
+          <div class="comm-stat">
+            <div class="comm-stat-icon">💰</div>
+            <div>
+              <div class="comm-stat-val">6.5x</div>
+              <div class="comm-stat-label">Revenue generated per $1 invested in community/influencer</div>
+            </div>
+          </div>
+          <div class="comm-stat">
+            <div class="comm-stat-icon">📉</div>
+            <div>
+              <div class="comm-stat-val">-40%</div>
+              <div class="comm-stat-label">Lower churn rate for community members vs non-members</div>
+            </div>
+          </div>
+        </div>
+        <div class="community-copy">
+          <h3 class="s-title">Turn Customers <br>into <em>Advocates</em></h3>
+          <p>This is what separates brands that plateau from brands that compound. A Facebook group costs almost nothing to run but delivers enormous retention value.</p>
+          <p>Community members share recipes, morning routines, and results — creating a constant stream of authentic UGC you can turn directly into ads.</p>
+          <div class="comm-steps">
+            <div class="comm-step">
+              <div class="cs-num">1</div>
+              <div class="cs-text">Create a branded Facebook Group ("Better Mornings with [Brand]") and run a conversion ad to it</div>
+            </div>
+            <div class="comm-step">
+              <div class="cs-num">2</div>
+              <div class="cs-text">Run monthly challenges — "30-Day Switch Challenge" drives engagement and UGC at zero cost</div>
+            </div>
+            <div class="comm-step">
+              <div class="cs-num">3</div>
+              <div class="cs-text">Pull the best testimonials from the group and turn them directly into Meta ads — this is your best creative pipeline</div>
+            </div>
+            <div class="comm-step">
+              <div class="cs-num">4</div>
+              <div class="cs-text">Community subscribers churn dramatically less — protect them with exclusive perks and early access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget">
+    <div class="container">
+      <span class="s-label">Budget Roadmap</span>
+      <h2 class="s-title">When to <em>Spend More</em></h2>
+      <p class="s-body">Don't scale before you have a proven creative. Budget without creative is just burning money faster. Follow this timeline.</p>
+      <div class="budget-timeline">
+        <div class="budget-phase">
+          <div class="bp-dot bp-dot-1">🌱</div>
+          <div class="bp-month">Month 1–2</div>
+          <div class="bp-budget">$3K–5K/mo</div>
+          <div class="bp-focus">Launch creative testing. Find your winning hooks and formats. Don't scale yet.</div>
+        </div>
+        <div class="budget-phase">
+          <div class="bp-dot bp-dot-2">🍄</div>
+          <div class="bp-month">Month 3–4</div>
+          <div class="bp-budget">$8K–15K/mo</div>
+          <div class="bp-focus">Scale proven winners. Expand audiences. Add retargeting. Build the group.</div>
+        </div>
+        <div class="budget-phase">
+          <div class="bp-dot bp-dot-3">🚀</div>
+          <div class="bp-month">Month 5+</div>
+          <div class="bp-budget">$20K+/mo</div>
+          <div class="bp-focus">Full Advantage+ deployment. Lookalike expansion. Seasonal hooks. Press amplification.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-bg-shroom">🍄</div>
+    <div class="cta-content">
+      <h2 class="cta-title">
+        READY TO<br><span>GROW?</span>
+      </h2>
+      <p class="cta-sub">The brands winning in mushroom coffee aren't smarter — they're just more systematic. This is your playbook. Now execute it.</p>
+      <a href="mailto:hello@yourbrand.com" class="cta-btn">
+        Let's Build This Together →
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Mushroom Coffee Meta Ads Strategy · 2026 · Built on insights from Ryze, Four Sigmatic, MUD\WTR & Meta's latest algorithm updates</p>
+  </footer>
+
+  <script>
+    // Preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('preloader').classList.add('gone'), 2000);
+    });
+
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button, .hook-pill, .persona-card, .foundation-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+        cursorRing.style.transform = 'translate(-50%,-50%) scale(1.5)';
+        cursorRing.style.opacity = '0.3';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        cursorRing.style.transform = 'translate(-50%,-50%) scale(1)';
+        cursorRing.style.opacity = '1';
+      });
+    });
+
+    // Progress bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progress').style.width = (window.scrollY / h * 100) + '%';
+    });
+
+    // Spore particles
+    const canvas = document.getElementById('spores');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const spores = Array.from({length: 60}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.5 + 0.5,
+      dx: (Math.random() - 0.5) * 0.4,
+      dy: -Math.random() * 0.6 - 0.1,
+      opacity: Math.random() * 0.6 + 0.1,
+    }));
+
+    function drawSpores() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      spores.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(200, 145, 42, ${s.opacity})`;
+        ctx.fill();
+        s.x += s.dx; s.y += s.dy;
+        if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
+        if (s.x < -10) s.x = canvas.width + 10;
+        if (s.x > canvas.width + 10) s.x = -10;
+      });
+      requestAnimationFrame(drawSpores);
+    }
+    drawSpores();
+
+    // Intersection observer
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || i * 100);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.foundation-card, .persona-card, .campaign-col, .hook-row, .metric-card, .comm-stat, .budget-phase, .funnel-step').forEach((el, i) => {
+      el.dataset.delay = i * 80;
+      obs.observe(el);
+    });
+
+    // Tab switching
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Number counter animation
+    function animateCounters() {
+      document.querySelectorAll('.stat-val').forEach(el => {
+        const text = el.textContent;
+        const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+        if (isNaN(num)) return;
+        let start = 0;
+        const prefix = text.match(/^\D*/)?.[0] || '';
+        const suffix = text.match(/\D+$/)?.[0] || '';
+        const duration = 1500;
+        const step = num / (duration / 16);
+        const counter = setInterval(() => {
+          start += step;
+          if (start >= num) { start = num; clearInterval(counter); }
+          el.textContent = prefix + (Number.isInteger(num) ? Math.floor(start) : start.toFixed(1)) + suffix;
+        }, 16);
+      });
+    }
+
+    // Trigger counter after preloader
+    setTimeout(animateCounters, 3400);
+  </script>
+</body>
+</html>
